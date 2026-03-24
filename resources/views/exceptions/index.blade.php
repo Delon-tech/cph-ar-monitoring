@@ -6,13 +6,13 @@
 @section('content')
 
 {{-- Alert Banner --}}
-<div class="bg-red-50 border border-red-200/60 rounded-2xl p-5 mb-6 flex gap-4 items-start">
-    <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center text-red-500 shrink-0 mt-0.5">
+<div class="card-rose rounded-2xl p-6 mb-6 flex gap-4 items-start border border-red-200/50">
+    <div class="w-10 h-10 rounded-2xl bg-white/60 flex items-center justify-center text-red-500 shrink-0 mt-0.5">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.58 14.85A1 1 0 002.56 20h18.88a1 1 0 00.85-1.29l-8.58-14.85a1 1 0 00-1.72 0z"/></svg>
     </div>
     <div>
-        <h3 class="text-[15px] font-extrabold text-red-900 mb-0.5">Attention Required</h3>
-        <p class="text-[13px] text-red-700/80 font-medium">{{ number_format($totalCount, 0, ',', '.') }} record bermasalah ditemukan saat proses import dan membutuhkan peninjauan.</p>
+        <h3 class="text-[16px] font-extrabold text-red-900 mb-1">Attention Required</h3>
+        <p class="text-[14px] text-red-700/80 font-medium">{{ number_format($totalCount, 0, ',', '.') }} record bermasalah ditemukan saat proses import dan membutuhkan peninjauan.</p>
     </div>
 </div>
 
@@ -20,25 +20,25 @@
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
     @php
         $sheetColors = [
-            'CUSTOMER_MASTER' => ['bg-blue-50', 'border-blue-200/50', 'text-blue-600', 'text-blue-800'],
-            'INVOICE'         => ['bg-orange-50', 'border-orange-200/50', 'text-orange-600', 'text-orange-800'],
-            'PAYMENT'         => ['bg-purple-50', 'border-purple-200/50', 'text-purple-600', 'text-purple-800'],
+            'CUSTOMER_MASTER' => ['card-lavender', 'text-violet-600', 'text-violet-800'],
+            'INVOICE'         => ['card-peach', 'text-orange-600', 'text-orange-800'],
+            'PAYMENT'         => ['card-mint', 'text-brand-600', 'text-brand-800'],
         ];
     @endphp
     @foreach($sheetCounts as $sheet => $count)
-        @php $sc = $sheetColors[$sheet] ?? ['bg-slate-50', 'border-slate-200/50', 'text-slate-600', 'text-slate-800']; @endphp
-        <div class="{{ $sc[0] }} border {{ $sc[1] }} rounded-2xl p-5 text-center">
-            <p class="text-[10px] font-bold uppercase tracking-[0.15em] {{ $sc[3] }} opacity-60 mb-1">{{ str_replace('_', ' ', $sheet) }}</p>
-            <p class="text-3xl font-black {{ $sc[2] }}">{{ $count }}</p>
+        @php $sc = $sheetColors[$sheet] ?? ['', 'text-slate-600', 'text-slate-800']; @endphp
+        <div class="{{ $sc[0] }} rounded-2xl p-6 text-center border border-transparent hover:-translate-y-1 transition-transform duration-300">
+            <p class="text-[11px] font-bold uppercase tracking-[0.15em] {{ $sc[2] }} opacity-60 mb-1">{{ str_replace('_', ' ', $sheet) }}</p>
+            <p class="text-[36px] font-extrabold {{ $sc[1] }}">{{ $count }}</p>
         </div>
     @endforeach
 </div>
 
 {{-- Filter --}}
-<div class="card p-5 mb-6">
+<div class="card p-6 mb-6">
     <form method="GET" action="{{ route('exceptions.index') }}" class="flex flex-wrap items-end gap-4">
         <div class="w-44">
-            <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1.5">Sheet</label>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-2">Sheet</label>
             <select name="sheet" class="form-input cursor-pointer">
                 <option value="">All Sheets</option>
                 @foreach($sheets as $s)
@@ -47,7 +47,7 @@
             </select>
         </div>
         <div class="flex-1 min-w-[200px]">
-            <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1.5">Error Type</label>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-2">Error Type</label>
             <select name="type" class="form-input cursor-pointer">
                 <option value="">All Types</option>
                 @foreach($types as $t)
@@ -76,24 +76,24 @@
                     <th class="text-left">Raw Data</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-50 text-[13px]">
+            <tbody class="divide-y divide-slate-50">
                 @php
                     $sheetBadge = [
-                        'CUSTOMER_MASTER' => 'bg-blue-50 text-blue-700',
+                        'CUSTOMER_MASTER' => 'bg-violet-50 text-violet-700',
                         'INVOICE'         => 'bg-orange-50 text-orange-700',
-                        'PAYMENT'         => 'bg-purple-50 text-purple-700',
+                        'PAYMENT'         => 'bg-brand-50 text-brand-700',
                     ];
                 @endphp
                 @forelse($exceptions as $i => $ex)
                     <tr>
-                        <td class="text-slate-400 font-bold text-xs">{{ $exceptions->firstItem() + $i }}</td>
+                        <td class="text-slate-400 font-bold text-[13px]">{{ $exceptions->firstItem() + $i }}</td>
                         <td class="whitespace-nowrap">
                             <span class="badge {{ $sheetBadge[$ex->source_sheet] ?? 'bg-slate-100 text-slate-600' }}">{{ $ex->source_sheet }}</span>
-                            <span class="block text-[10px] font-bold text-slate-400 mt-1 ml-0.5">Row {{ $ex->source_row }}</span>
+                            <span class="block text-[11px] font-bold text-slate-400 mt-1 ml-0.5">Row {{ $ex->source_row }}</span>
                         </td>
                         <td>
                             @if($ex->record_id)
-                                <span class="font-mono text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">{{ $ex->record_id }}</span>
+                                <span class="font-mono text-[12px] font-bold bg-slate-50 text-slate-700 px-2.5 py-1 rounded-lg">{{ $ex->record_id }}</span>
                             @else
                                 <span class="text-slate-300">—</span>
                             @endif
@@ -102,10 +102,10 @@
                             <span class="badge {{ $ex->error_type_badge }}">{{ str_replace('_', ' ', $ex->error_type) }}</span>
                         </td>
                         <td class="max-w-[280px]">
-                            <p class="text-[13px] font-medium text-slate-700 truncate">{{ $ex->error_detail }}</p>
+                            <p class="text-[14px] font-medium text-slate-700 truncate">{{ $ex->error_detail }}</p>
                         </td>
                         <td class="max-w-[220px]">
-                            <div class="font-mono text-[10px] text-emerald-400 bg-slate-900 px-3 py-2 rounded-lg overflow-x-auto whitespace-nowrap">
+                            <div class="font-mono text-[11px] text-emerald-400 bg-slate-800 px-3 py-2.5 rounded-xl overflow-x-auto whitespace-nowrap">
                                 {{ \Illuminate\Support\Str::limit($ex->raw_data, 60) }}
                             </div>
                         </td>
@@ -113,11 +113,11 @@
                 @empty
                     <tr>
                         <td colspan="6" class="text-center py-16">
-                            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent-50 mb-3">
-                                <svg class="w-7 h-7 text-accent-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-50 mb-3">
+                                <svg class="w-8 h-8 text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             </div>
-                            <p class="text-sm font-bold text-slate-700">All Good!</p>
-                            <p class="text-xs font-medium text-slate-400">Semua data berhasil diimport tanpa masalah.</p>
+                            <p class="text-[15px] font-bold text-slate-700">All Good!</p>
+                            <p class="text-[13px] font-medium text-slate-400">Semua data berhasil diimport tanpa masalah.</p>
                         </td>
                     </tr>
                 @endforelse
